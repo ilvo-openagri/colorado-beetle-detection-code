@@ -49,7 +49,7 @@ class YoloModel(_BaseAIModel):
             image_description.image,
             conf=self._confidence,
             verbose=False,
-            device=self._device,
+            device=0 if self._device == "GPU" else self._device,
         )
         yolo_results = []
         for match in yolo_match:
